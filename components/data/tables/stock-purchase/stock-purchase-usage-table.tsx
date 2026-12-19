@@ -1,5 +1,5 @@
 import { StockPurchaseSummary } from '@/data/models/StockPurchase';
-import ReactEChartsCore from 'echarts-for-react/lib/core';
+import ReactEChartsCore from 'echarts-for-react/esm/core';
 import * as echarts from 'echarts/core';
 import { ClientOnly } from 'remix-utils/client-only';
 
@@ -13,7 +13,7 @@ import {
 } from 'echarts/components';
 
 import { CanvasRenderer } from 'echarts/renderers';
-import type { EChartsReactProps } from 'echarts-for-react/lib/types';
+import type { EChartsReactProps } from 'echarts-for-react/esm/types';
 import { useTheme } from 'next-themes';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useEffect, useState } from 'react';

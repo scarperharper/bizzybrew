@@ -214,19 +214,6 @@ export default function AddStockUsage() {
 		}
 	}, [createStockLineDialog, actionData]);
 
-	useEffect(() => {
-		if (created) {
-			createStockLineForm.update({
-				name: createStockLineFields.stockLineName.name,
-				value: created,
-			});
-		}
-	}, [
-		created,
-		createStockLineForm,
-		createStockLineFields.stockLineName.name,
-	]);
-
 	return (
 		<>
 			<Drawer
@@ -295,7 +282,7 @@ export default function AddStockUsage() {
 								defaultValue={
 									purchaseFields.details.defaultValue
 								}
-								type="number"
+								type="text"
 							/>
 						</DrawerBody>
 						<DrawerFooter>
@@ -327,10 +314,13 @@ export default function AddStockUsage() {
 						{...getFormProps(createStockLineForm)}
 					>
 						<Input
+							// Remount when a new option is typed so it's pre-filled
+							key={created}
 							label="Name"
 							errors={createStockLineFields.stockLineName.errors}
 							name="stockLineName"
 							defaultValue={
+								created ||
 								createStockLineFields.stockLineName.defaultValue
 							}
 							type="text"

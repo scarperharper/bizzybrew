@@ -5,4 +5,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+	ssr: {
+		// echarts-for-react's ESM build uses extensionless relative imports,
+		// which Node can't resolve natively, so let Vite bundle it for SSR.
+		noExternal: ['echarts-for-react'],
+	},
 });

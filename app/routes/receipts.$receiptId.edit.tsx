@@ -128,7 +128,7 @@ export default function EditReceipt() {
 					</DrawerHeader>
 
 					<DrawerBody>
-						<InputHidden name="id" />
+						<InputHidden name="id" defaultValue={defaultValue.id} />
 						<Input
 							name="description"
 							label="Supplier name"

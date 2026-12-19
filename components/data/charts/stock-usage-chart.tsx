@@ -1,4 +1,4 @@
-import ReactEChartsCore from 'echarts-for-react/lib/core';
+import ReactEChartsCore from 'echarts-for-react/esm/core';
 import * as echarts from 'echarts/core';
 import { ClientOnly } from 'remix-utils/client-only';
 
@@ -13,7 +13,7 @@ import {
 
 import { CanvasRenderer } from 'echarts/renderers';
 import { StockUsageSummary } from '@/data/models/StockUsage';
-import type { EChartsReactProps } from 'echarts-for-react/lib/types';
+import type { EChartsReactProps } from 'echarts-for-react/esm/types';
 import { useTheme } from 'next-themes';
 import { currency } from '../tables/formatters/currency';
 
