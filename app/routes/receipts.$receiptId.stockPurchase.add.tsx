@@ -10,9 +10,11 @@ import {
 import type { ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
 import {
 	redirect,
+	replace,
 	Form,
 	useActionData,
 	useLoaderData,
+	useLocation,
 	useNavigate,
 } from 'react-router';
 import invariant from 'tiny-invariant';
@@ -107,7 +109,7 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 	const formData = await request.formData();
 	const intent = formData.get('intent');
 
-	if (intent == 'addPurchase') {
+	if (intent == 'addPurchase' || intent == 'addPurchaseAndAnother') {
 		const submission = parseWithZod(formData, { schema: purchaseSchema });
 		if (submission.status !== 'success') {
 			return submission.reply();
@@ -120,9 +122,12 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 			receipt_id: submission.value.receipt_id,
 			purchase_date: submission.value.purchase_date,
 		});
-		return redirect(
-			`/receipts/${(created.data as StockPurchase).receipt_id}`,
-		);
+		const receiptId = (created.data as StockPurchase).receipt_id;
+		if (intent == 'addPurchaseAndAnother') {
+			// Replace (not push) so Cancel still goes back to the receipt
+			return replace(`/receipts/${receiptId}/stockPurchase/add`);
+		}
+		return redirect(`/receipts/${receiptId}`);
 	} else if (intent == 'createStockLine') {
 		const submission = parseWithZod(formData, {
 			schema: createStockLineSchema,
@@ -186,6 +191,7 @@ export default function AddStockUsage() {
 
 	const navigate = useNavigate();
 	const onClose = () => navigate(-1);
+	const location = useLocation();
 
 	const stockLineOptions = (stockLineSummary || []).map((line) => ({
 		value: line.id.toString(),
@@ -195,6 +201,12 @@ export default function AddStockUsage() {
 	const createStockLineDialog = useDisclosure();
 	const [created, setCreated] = useState('');
 	const [stockLineId, setStockLineId] = useState('');
+
+	// After "Save & add another" the route reloads at the same URL: clear the
+	// selected ingredient so the next purchase starts fresh.
+	useEffect(() => {
+		setStockLineId('');
+	}, [location.key]);
 
 	const stockGroupOptions = (stockGroups || []).map((line) => ({
 		value: line.id.toString(),
@@ -224,6 +236,8 @@ export default function AddStockUsage() {
 			>
 				<DrawerContent>
 					<Form
+						// Remount on each navigation so the fields reset after "Save & add another"
+						key={location.key}
 						method="post"
 						className="flex flex-col flex-1"
 						{...getFormProps(purchaseForm)}
@@ -287,6 +301,12 @@ export default function AddStockUsage() {
 						</DrawerBody>
 						<DrawerFooter>
 							<SubmitButton name="intent" value="addPurchase" />
+							<SubmitButton
+								name="intent"
+								value="addPurchaseAndAnother"
+								submitText="Save &amp; add another"
+								submittingText="Saving..."
+							/>
 							<Button onClick={onClose} type="reset">
 								Cancel
 							</Button>
