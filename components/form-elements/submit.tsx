@@ -1,29 +1,32 @@
-import { useNavigation } from "react-router";
-import { Button } from "../ui/button";
+import { Button } from '../ui/button';
+import { useFormSubmitting } from './use-form-submitting';
 
 export const SubmitButton = ({
-  name = "submit",
-  value = "submit",
-  submitText = "Submit",
-  submittingText = "Submitting",
+	name = 'submit',
+	value = 'submit',
+	submitText = 'Save',
+	submittingText = 'Saving...',
 }: {
-  name?: string;
-  value?: string;
-  submitText?: string;
-  submittingText?: string;
+	name?: string;
+	value?: string;
+	submitText?: string;
+	submittingText?: string;
 }) => {
-  const navigation = useNavigation();
-  const isSubmitting = navigation.state === "submitting" || navigation.state === "loading";
+	const { ref, isFormSubmitting, isThisButton } = useFormSubmitting(
+		name,
+		value,
+	);
 
-  return (
-    <Button
-      type="submit"
-      name={name}
-      value={value}
-      disabled={isSubmitting}
-      className={isSubmitting ? "disabled-btn" : "btn"}
-    >
-      {isSubmitting ? submittingText : submitText}
-    </Button>
-  );
+	return (
+		<Button
+			ref={ref}
+			type="submit"
+			name={name}
+			value={value}
+			disabled={isFormSubmitting}
+			className={isFormSubmitting ? 'disabled-btn' : 'btn'}
+		>
+			{isThisButton ? submittingText : submitText}
+		</Button>
+	);
 };

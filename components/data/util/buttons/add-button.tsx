@@ -3,7 +3,7 @@ import { SubmitButton } from './submit-button';
 
 export function AddButton({ children }: { children: ReactNode }) {
 	return (
-		<SubmitButton>
+		<SubmitButton pendingText="Adding...">
 			<svg
 				stroke="currentColor"
 				fill="currentColor"

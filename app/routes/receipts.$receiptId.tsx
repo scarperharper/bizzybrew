@@ -80,7 +80,7 @@ export default function ReceiptDetail() {
 								}
 							}}
 						>
-							<SubmitButton>
+							<SubmitButton pendingText="Deleting...">
 								<svg
 									stroke="currentColor"
 									fill="currentColor"

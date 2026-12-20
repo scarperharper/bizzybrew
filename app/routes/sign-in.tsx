@@ -3,6 +3,7 @@ import { Form, useActionData } from 'react-router';
 import type { ActionFunctionArgs } from 'react-router';
 import { createSupabaseServerClient } from '~/supabase.server';
 import { Button } from '@/components/ui/button';
+import { useFormSubmitting } from '@/components/form-elements/use-form-submitting';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
 	const { supabaseClient, headers } = createSupabaseServerClient(request);
@@ -23,6 +24,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 const SignIn = () => {
 	const actionResponse = useActionData<typeof action>();
+	const { ref, isFormSubmitting } = useFormSubmitting();
 	return (
 		<>
 			{!actionResponse?.success ? (
@@ -51,8 +53,13 @@ const SignIn = () => {
 								placeholder="••••••••"
 								required
 							/>
-							<Button className="bg-green-700 rounded-md px-4 py-2 text-foreground mb-2">
-								Sign In
+							<Button
+								ref={ref}
+								type="submit"
+								disabled={isFormSubmitting}
+								className="bg-green-700 rounded-md px-4 py-2 text-foreground mb-2"
+							>
+								{isFormSubmitting ? 'Signing in...' : 'Sign In'}
 							</Button>
 							{/* <SubmitButton
                 formAction={signUp}
