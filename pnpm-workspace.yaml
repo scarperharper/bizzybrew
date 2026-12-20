@@ -32,6 +32,8 @@ overrides:
   '@vitest/mocker@>=2.1.0-beta.7 <4.1.12': ^4.1.12
   '@vitest/mocker@>=4.1.11 <4.1.12': ^4.1.12
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
+  # fs-routes imports `makeRe`, which minimatch 11 removed; keep it on 10.x
+  '@react-router/fs-routes>minimatch': 10.2.6
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   semver@>=6.0.0 <6.3.2: ^6.3.2

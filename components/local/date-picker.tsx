@@ -35,7 +35,7 @@ export function DatePicker({ brewDate, dateSelected }: { brewDate?: Date, dateSe
           mode="single"
           selected={date}
           onSelect={setDate}
-          initialFocus
+          autoFocus
         />
       </PopoverContent>
     </Popover>
